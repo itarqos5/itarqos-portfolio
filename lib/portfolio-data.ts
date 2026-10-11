@@ -3,19 +3,19 @@ export const projects = [
     name: "KrakenMC",
     description: "A multi-threaded Minecraft server and proxy built in Rust.",
     link: "https://github.com/itarqos5/KrakenMC",
-    tags: ["Rust", "Minecraft", "Proxy", "Multi-threaded"],
+    tags: ["Rust"],
   },
   {
     name: "Essentials-MySQL",
     description: "EssentialsX with support for MySQL.",
     link: "https://github.com/itarqos5/Essentials-MySQL",
-    tags: ["Java", "MySQL", "Minecraft", "Plugin"],
+    tags: ["Java", "MySQL"],
   },
   {
     name: "Vector",
     description: "An asymmetric TCP forwarder built on Netty 4 NIO.",
     link: "https://github.com/itarqos5/Vector",
-    tags: ["Java", "Netty 4 NIO", "Networking", "TCP"],
+    tags: ["Java", "Netty"],
   },
 ];
 
@@ -23,7 +23,7 @@ export const contributions = [
   {
     name: "wWaypoints",
     description: "The best waypoints mod.",
-    icon: "https://cdn.modrinth.com/data/eQke7g17/0149d0407795910e4eca30826078173d56fa2242.png",
+    icon: "/wwaypoints.webp",
     link: "https://modrinth.com/mod/wwaypoints",
   },
   {
