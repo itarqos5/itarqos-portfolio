@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { animate, onScroll, spring, utils } from "animejs";
 import {
   motion,
   MotionConfig,
@@ -12,17 +13,20 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   Check,
   ChevronDown,
   Code2,
   Copy,
+  FolderOpen,
   Menu,
-  Pause,
-  Play,
+  MessageSquare,
+  Wrench,
   X,
 } from "lucide-react";
-import { FaDiscord, FaGithub, FaYoutube } from "react-icons/fa6";
-import { SiRust, SiTypescript, SiPython, SiJavascript } from "react-icons/si";
+import { FaDiscord, FaGithub, FaYoutube, FaJava } from "react-icons/fa6";
+import { SiRust, SiTypescript, SiPython, SiJavascript, SiMysql, SiCplusplus } from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
 import {
   projects,
   contributions,
@@ -35,10 +39,10 @@ import {
 const discord = "https://discord.com/users/1179751802393079838";
 const github = "https://github.com/itarqos5";
 const navigation = [
-  ["Work", "projects"],
-  ["Experience", "servers"],
-  ["Reviews", "creator-reviews"],
-  ["Toolkit", "skills"],
+  { label: "Work", id: "projects", icon: FolderOpen },
+  { label: "Experience", id: "servers", icon: BriefcaseBusiness },
+  { label: "Reviews", id: "creator-reviews", icon: MessageSquare },
+  { label: "Toolkit", id: "skills", icon: Wrench },
 ];
 const biomes = [
   "/minecraft/ocean.jpg",
@@ -50,24 +54,114 @@ const skillIcons = [
   SiTypescript,
   SiPython,
   SiRust,
-  Code2,
-  Code2,
-  Code2,
+  FaJava,
+  TbBrandCSharp,
+  SiCplusplus,
 ];
-const films = [
-  {
-    id: "RnnctM5Rf9I",
-    title: "Beneath the surface",
-    scene: "Soothing Underwater Scenes",
-    poster: "/minecraft/ocean.jpg",
-  },
-  {
-    id: "SZu6k3riYso",
-    title: "A moment on the shore",
-    scene: "Tranquil Beach",
-    poster: "/minecraft/beach.webp",
-  },
+const languageNotes = [
+  { color: "#f2d66b", title: "The interactive side.", detail: "JavaScript for the web, with React, Express, and Svelte.", tools: "React · Express · Svelte" },
+  { color: "#7bbcf5", title: "A little more structure.", detail: "TypeScript brings types to JavaScript applications and the modern web stack.", tools: "Next.js · React · TypeScript" },
+  { color: "#99c9a7", title: "Small scripts. Useful services.", detail: "Python for scripts and backend services, with Django, FastAPI, and Flask.", tools: "Django · FastAPI · Flask" },
+  { color: "#eba88a", title: "Closer to the metal.", detail: "KrakenMC brings a Minecraft server and proxy together in Rust.", tools: "KrakenMC · Server infrastructure" },
+  { color: "#e8b47a", title: "Behind the blocks.", detail: "Minecraft plugins, MySQL support, and networking with Netty. Java is behind Essentials-MySQL and Vector.", tools: "Java 21 · Netty 4 · MySQL" },
+  { color: "#c2a5ee", title: "Another tool for the job.", detail: "C# is part of my language toolkit, alongside Java and C++.", tools: "C# · Application development" },
+  { color: "#91b9e8", title: "Down to the details.", detail: "C++ rounds out the systems side of my language toolkit.", tools: "C++ · Systems programming" },
 ];
+function LanguageDock({ active, onSelect, quiet }: {
+  active: number;
+  onSelect: (index: number) => void;
+  quiet: boolean;
+}) {
+  const dockRef = useRef<HTMLDivElement>(null);
+  const highlightRef = useRef<HTMLDivElement>(null);
+  const waveRef = useRef<HTMLDivElement>(null);
+  const positioned = useRef(false);
+
+  useLayoutEffect(() => {
+    const dock = dockRef.current;
+    const highlight = highlightRef.current;
+    const wave = waveRef.current;
+    const button = dock?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!dock || !highlight || !wave || !button) return;
+    const animations: ReturnType<typeof animate>[] = [];
+    const bounds = () => ({ x: button.offsetLeft, y: button.offsetTop, width: button.offsetWidth, height: button.offsetHeight });
+    const color = languageNotes[active].color;
+
+    if (!positioned.current || quiet) {
+      utils.set(highlight, { ...bounds(), backgroundColor: color, scaleX: 1, scaleY: 1 });
+      utils.set(wave, { opacity: 0 });
+    } else {
+      // Measure the live position, including interrupted moves, rather than the last tab.
+      const target = bounds();
+      const transform = new DOMMatrixReadOnly(getComputedStyle(highlight).transform);
+      const dx = target.x - transform.m41;
+      const dy = target.y - transform.m42;
+      const distance = Math.hypot(dx, dy);
+      const travel = Math.min(distance / Math.max(target.width, 1), 6);
+      const duration = 360 + Math.sqrt(travel) * 150;
+      const stretch = 0.012 + Math.min(travel / 6, 1) * 0.028;
+      const horizontal = Math.abs(dx) >= Math.abs(dy);
+      const settle = spring({ duration, bounce: 0.12 + Math.min(travel / 6, 1) * 0.08 });
+      animations.push(animate(highlight, {
+        ...target,
+        ease: settle,
+      }));
+      animations.push(animate(highlight, {
+        scaleX: [
+          { to: horizontal ? 1 + stretch : 1 - stretch / 2, duration: duration * 0.24, ease: "outSine" },
+          { to: 1, duration: duration * 0.76, ease: "outCubic" },
+        ],
+        scaleY: [
+          { to: horizontal ? 1 - stretch / 2 : 1 + stretch, duration: duration * 0.24, ease: "outSine" },
+          { to: 1, duration: duration * 0.76, ease: "outCubic" },
+        ],
+      }));
+      animations.push(animate(highlight, { backgroundColor: color, duration, ease: "inOutSine" }));
+      // A feathered bloom spreads the incoming color without a visible wipe edge.
+      wave.style.background = `radial-gradient(ellipse, ${color} 20%, ${color}00 72%)`;
+      animations.push(animate(wave, {
+        scale: [0.15, 1.8],
+        opacity: [{ from: 0, to: 0.85, duration: duration * 0.3 }, { to: 0, duration: duration * 0.7 }],
+        duration,
+        ease: "outCubic",
+      }));
+    }
+    highlight.style.visibility = "visible";
+    positioned.current = true;
+
+    // Keep the selection aligned when the dock wraps onto two rows on phones.
+    let firstResize = true;
+    const observer = new ResizeObserver(() => {
+      if (firstResize) { firstResize = false; return; }
+      animations.forEach(animation => animation.cancel());
+      utils.set(highlight, { ...bounds(), backgroundColor: color, scaleX: 1, scaleY: 1 });
+      utils.set(wave, { opacity: 0 });
+    });
+    observer.observe(dock);
+    return () => {
+      observer.disconnect();
+      animations.forEach(animation => animation.cancel());
+    };
+  }, [active, quiet]);
+
+  return (
+    <div ref={dockRef} className="language-dock" role="group" aria-label="Choose a language">
+      <div ref={highlightRef} className="language-highlight" aria-hidden="true">
+        <div ref={waveRef} className="language-color-wave" />
+      </div>
+      {skills.map((skill, index) => {
+        const Icon = skillIcons[index];
+        return (
+          <button key={skill} aria-pressed={active === index} onClick={() => onSelect(index)}>
+            <Icon aria-hidden="true" />
+            <span>{skill}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function Portrait({
   src,
   name,
@@ -97,14 +191,17 @@ function Portrait({
 }
 export default function PortfolioExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
+  const [activeLanguage, setActiveLanguage] = useState(3);
+  const LanguageIcon = skillIcons[activeLanguage];
+  const languageNote = languageNotes[activeLanguage];
+  const [expandedCreator, setExpandedCreator] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [activeFilm, setActiveFilm] = useState<string | null>(null);
   const reducedMotion = useReducedMotion();
-  const quiet = motionPaused || !!reducedMotion;
+  const quiet = !!reducedMotion;
   const heroRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -112,6 +209,31 @@ export default function PortfolioExperience() {
   });
   const sceneY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const sceneScale = useTransform(scrollYProgress, [0, 1], [1.035, 1.16]);
+  useEffect(() => {
+    const header = headerRef.current;
+    const hero = heroRef.current;
+    if (!header || !hero || quiet) return;
+
+    // Follow scroll progress with damped catch-up so long anchor jumps don't snap the navbar.
+    const scroll = onScroll({
+      target: hero,
+      enter: "top top",
+      leave: "top+=100 bottom",
+      sync: 0.18,
+    });
+    const morph = animate(header, {
+      "--nav-progress": [0, 1],
+      backgroundColor: ["#232b33", "#111920"],
+      boxShadow: ["0px 0px 0px 0px rgba(0,0,0,0)", "0px 8px 28px 0px rgba(0,0,0,0.28)"],
+      duration: 1000,
+      ease: "linear",
+      autoplay: scroll,
+    });
+    return () => {
+      scroll.revert();
+      morph.revert();
+    };
+  }, [quiet]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -139,32 +261,39 @@ export default function PortfolioExperience() {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <header className="site-header">
+        <header ref={headerRef} className="site-header">
           <nav className="nav-shell" aria-label="Main navigation">
             <a href="#hero" className="brand" aria-label="Literal home">
-              <span className="brand-block" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              literal<span className="brand-dot">.</span>
+              <Image src="/literal-avatar.png" alt="" width={44} height={44} className="nav-avatar" />
+              <span>literal<span className="brand-dot">.</span></span>
             </a>
             <div className="desktop-nav">
-              {navigation.map(([label, id]) => (
+              {navigation.map(({ label, id, icon: Icon }) => (
                 <a key={id} href={`#${id}`}>
+                  <Icon size={20} strokeWidth={2.25} aria-hidden="true" />
                   {label}
                 </a>
               ))}
             </div>
             <div className="nav-actions">
               <a
+                className="nav-github"
+                href={github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View Literal on GitHub"
+              >
+                <FaGithub size={28} aria-hidden="true" />
+              </a>
+              <a
                 className="nav-contact"
+                aria-label="Let’s talk on Discord"
                 href={discord}
                 target="_blank"
                 rel="noreferrer"
               >
-                <FaDiscord aria-hidden="true" /> Let’s talk{" "}
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <FaDiscord size={24} aria-hidden="true" /> <span className="nav-contact-label">Let’s talk</span>{" "}
+                <ArrowUpRight size={20} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" />
               </a>
               <button
                 className="menu-toggle"
@@ -179,9 +308,12 @@ export default function PortfolioExperience() {
           </nav>
           {menuOpen && (
             <div id="mobile-nav" className="mobile-nav">
-              {navigation.map(([label, id]) => (
+              {navigation.map(({ label, id, icon: Icon }) => (
                 <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-                  {label}
+                  <span className="nav-label">
+                    <Icon size={20} strokeWidth={2.25} aria-hidden="true" />
+                    {label}
+                  </span>
                   <ArrowUpRight size={18} />
                 </a>
               ))}
@@ -213,20 +345,18 @@ export default function PortfolioExperience() {
 
             <div className="hero-content">
               <h1 id="hero-title">
-                I&apos;m <span>Literal.</span>
-                <br />A developer.
+                <span className="hero-greeting">Hey, I’m</span>
+                <span className="hero-name">Literal.</span>
               </h1>
               <p className="hero-role">
-                Full-stack developer &amp; systems architect
+                Full-stack developer. Minecraft enthusiast.
               </p>
               <p className="hero-description">
-                I build Minecraft plugins, server infrastructure, and
-                <br />
-                websites.
+                I build Minecraft plugins, server infrastructure, and websites.
               </p>
               <div className="hero-actions">
                 <a href="#projects" className="button-secondary">
-                  Explore my work <ArrowDown size={17} aria-hidden="true" />
+                  Explore my work <ArrowDown size={20} strokeWidth={2.5} aria-hidden="true" />
                 </a>
                 <a
                   href={discord}
@@ -234,88 +364,21 @@ export default function PortfolioExperience() {
                   rel="noreferrer"
                   className="button-primary"
                 >
-                  <FaDiscord aria-hidden="true" /> Get in touch
+                  <FaDiscord size={25} aria-hidden="true" /> Let’s talk
+                  <ArrowUpRight size={20} strokeWidth={3} aria-hidden="true" />
                 </a>
               </div>
             </div>
-            <div className="hero-bottom">
-              <a href="#projects" className="scroll-cue">
-                <span className="scroll-square">
-                  <ArrowDown size={17} aria-hidden="true" />
-                </span>
-                <span>There’s more below</span>
-              </a>
-              <a href="#films" className="hero-biome film-shortcut">
-                <Play size={13} aria-hidden="true" /> Watch the Minecraft scenes
-              </a>
-              <button
-                className="motion-toggle"
-                onClick={() => setMotionPaused(!motionPaused)}
-                aria-pressed={motionPaused}
-                disabled={!!reducedMotion}
-                aria-label={
-                  reducedMotion
-                    ? "Motion reduced by system preference"
-                    : motionPaused
-                      ? "Resume motion"
-                      : "Pause motion"
-                }
-              >
-                {quiet ? (
-                  <Play size={13} aria-hidden="true" />
-                ) : (
-                  <Pause size={13} aria-hidden="true" />
-                )}
-                <span>{quiet ? "Motion off" : "Motion on"}</span>
-              </button>
-            </div>
-            <div className="block-edge" aria-hidden="true" />
           </section>
-          <div className="intro-strip content-width">
-            <div className="intro-person">
-              <Portrait src="/profile.png" name="Literal" size={48} />
-              <div>
-                <strong>Hey, I’m Literal.</strong>
-                <span>Developer working on Minecraft servers and the web.</span>
-              </div>
-            </div>
-            <p>
-              I work across the whole stack.
-              <br />
-              <span>Mostly Java, Rust, and TypeScript.</span>
-            </p>
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="View Literal on GitHub"
-            >
-              <FaGithub size={22} />
-              <ArrowUpRight size={17} />
-            </a>
-          </div>
           <section
             id="projects"
             className="work-section content-width section-space"
             aria-labelledby="work-title"
           >
-            <div className="section-header">
-              <div>
+            <div className="projects-heading">
                 <h2 id="work-title">
                   My <span>projects.</span>
                 </h2>
-                <p>
-                  A few things I’ve built. All open source.
-                </p>
-              </div>
-              <a
-                className="text-link"
-                href={github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                All repositories <ArrowUpRight size={17} />
-              </a>
             </div>
             <div className="project-grid">
               {projects.map((project, index) => (
@@ -334,35 +397,18 @@ export default function PortfolioExperience() {
                       unoptimized
                       sizes="(max-width: 760px) 100vw, 50vw"
                     />
-                    <span className="project-kind">
-                      {index === 0
-                        ? "Server infrastructure"
-                        : index === 1
-                          ? "Minecraft plugin"
-                          : "Networking"}
-                    </span>
                     <span className="project-open">
-                      <ArrowUpRight size={23} aria-hidden="true" />
-                    </span>
-                    <span className="project-image-title" aria-hidden="true">
-                      {project.name === "Essentials-MySQL" ? (
-                        <>
-                          Essentials
-                          <br />
-                          MySQL
-                        </>
-                      ) : (
-                        project.name
-                      )}
+                      <ArrowUpRight size={22} strokeWidth={2.5} aria-hidden="true" />
                     </span>
                   </div>
                   <div className="project-info">
                     <h3>{project.name}</h3>
                     <p>{project.description}</p>
-                    <div className="tag-list">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
+                    <div className="project-stack" aria-label="Technology stack">
+                      {project.tags.map((tag) => {
+                        const Icon = tag === "Rust" ? SiRust : tag === "Java" ? FaJava : tag === "MySQL" ? SiMysql : Code2;
+                        return <span key={tag}><Icon size={18} aria-hidden="true" />{tag}</span>;
+                      })}
                     </div>
                   </div>
                 </a>
@@ -371,7 +417,6 @@ export default function PortfolioExperience() {
             <div className="contributions">
               <div className="contributions-intro">
                 <h3>Mod contributions.</h3>
-                <p>Minecraft mods I helped develop.</p>
               </div>
               {contributions.map((mod) => (
                 <a
@@ -384,75 +429,34 @@ export default function PortfolioExperience() {
                   <Portrait src={mod.icon} name={mod.name} size={48} />
                   <div>
                     <h4>{mod.name}</h4>
-                    <p>{mod.description}</p>
-                    <span>Modrinth</span>
+                    <p>{mod.name === "wWaypoints" ? "Waypoints for Minecraft" : "Tools for Minecraft creators"}</p>
                   </div>
-                  <ArrowUpRight size={19} aria-hidden="true" />
+                  <ArrowUpRight size={21} strokeWidth={2.5} aria-hidden="true" />
                 </a>
               ))}
             </div>
           </section>
           <section
             id="servers"
-            className="experience-section section-space"
+            className="community-strip"
             aria-labelledby="experience-title"
           >
-            <div className="content-width experience-layout">
-              <div className="experience-intro">
-                <h2 id="experience-title">
-                  Where I’ve
-                  <br />
-                  <span>worked.</span>
-                </h2>
-                <p>
-                  The servers, studios, and communities I’ve worked with.
-                </p>
-                <div className="experience-landscape">
-                  <Image
-                    src="/minecraft/beach.webp"
-                    alt="A peaceful Minecraft beach with block-built trees and a campfire"
-                    fill
-                    unoptimized
-                    sizes="(max-width: 760px) 100vw, 35vw"
-                  />
-                  <span>Better, together.</span>
-                </div>
-              </div>
-              <div className="server-list">
-                <div className="server-table-header">
-                  <span>Server / organization</span>
-                  <span>Status &amp; role</span>
-                </div>
-                {servers.map((server) => (
-                  <div className="server-row" key={server.name}>
-                    <Portrait src={server.icon} name={server.name} size={40} />
-                    <div className="server-name">
-                      {server.website ? (
-                        <a
-                          href={server.website}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {server.name}
-                          <ArrowUpRight size={14} />
-                        </a>
-                      ) : (
-                        <strong>{server.name}</strong>
-                      )}
-                      {server.description && <p>{server.description}</p>}
-                    </div>
-                    <div className="server-meta">
-                      <span
-                        className={
-                          server.status === "Working" ? "working" : "previous"
-                        }
-                      >
-                        <i aria-hidden="true" />
-                        {server.status}
-                      </span>
-                      {server.role && <small>{server.role}</small>}
-                    </div>
-                  </div>
+            <h2 id="experience-title">Servers &amp; communities I’ve worked with</h2>
+            <div className="community-marquee" tabIndex={0} aria-label="Server and community list. Focus or hover to pause scrolling.">
+              <div className="community-track">
+                {[0, 1].map((copy) => (
+                  <ul className="community-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                    {servers.map((server) => (
+                      <li className="community-item" key={server.name}>
+                        <Portrait src={server.icon} name={server.name} size={36} />
+                        {server.website ? (
+                          <a href={server.website} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined}>
+                            {server.name}
+                          </a>
+                        ) : <span>{server.name}</span>}
+                      </li>
+                    ))}
+                  </ul>
                 ))}
               </div>
             </div>
@@ -463,22 +467,16 @@ export default function PortfolioExperience() {
             aria-labelledby="creator-title"
           >
             <div className="content-width">
-              <div className="section-header">
-                <div>
+              <div className="creator-heading">
                   <h2 id="creator-title">
                     Creator <span>reviews.</span>
                   </h2>
-                  <p>Reviews from Minecraft creators I’ve worked with.</p>
-                </div>
-                <span className="creator-section-label">
-                  Creator reviews
-                </span>
               </div>
               <div className="creator-grid">
                 {creatorReviews.map((review) => (
                   <figure
                     key={review.name}
-                    className={`creator-review${review.name === "wSmoothie" ? " creator-spotlight" : ""}`}
+                    className="creator-review"
                   >
                     <figcaption>
                       <Portrait
@@ -494,29 +492,28 @@ export default function PortfolioExperience() {
                           rel="noreferrer"
                         >
                           {review.name}{" "}
-                          <ArrowUpRight size={19} aria-hidden="true" />
+                          <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
                         </a>
-                        <a
-                          className="creator-channel"
-                          href={review.channel}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <FaYoutube aria-hidden="true" /> @{review.name}
-                        </a>
+                        <span className="creator-channel">
+                          <FaYoutube aria-hidden="true" /> Minecraft creator
+                        </span>
                       </div>
                     </figcaption>
-                    <blockquote>“{review.text}”</blockquote>
-                    {review.href && (
-                      <a
-                        className="creator-work-link"
-                        href={review.href}
-                        target="_blank"
-                        rel="noreferrer"
+                    <blockquote id={`creator-quote-${review.name}`}>
+                      “{review.text.length > 240 && expandedCreator !== review.name
+                        ? `${review.text.slice(0, review.text.indexOf(". ") >= 0 ? review.text.indexOf(". ") + 1 : review.text.lastIndexOf(" ", 140))} …`
+                        : review.text}”
+                    </blockquote>
+                    {review.text.length > 240 && (
+                      <button
+                        className="creator-read-more"
+                        aria-expanded={expandedCreator === review.name}
+                        aria-controls={`creator-quote-${review.name}`}
+                        onClick={() => setExpandedCreator(expandedCreator === review.name ? null : review.name)}
                       >
-                        Explore the mods{" "}
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
+                        {expandedCreator === review.name ? "Show less" : "Read full review"}
+                        <ChevronDown size={16} aria-hidden="true" style={{ transform: expandedCreator === review.name ? "rotate(180deg)" : undefined }} />
+                      </button>
                     )}
                   </figure>
                 ))}
@@ -528,50 +525,40 @@ export default function PortfolioExperience() {
             className="reviews-section content-width section-space"
             aria-labelledby="reviews-title"
           >
-            <div className="section-header">
-              <div>
+            <div className="creator-heading">
                 <h2 id="reviews-title">
-                  Client
-                  <br />
-                  <span>reviews.</span>
+                  Client <span>reviews.</span>
                 </h2>
-                <p>Feedback from the people I’ve worked with.</p>
-              </div>
-              <span className="review-count">
-                {clientReviews.length} client reviews
-              </span>
             </div>
-            <div className="review-grid">
+            <div className="creator-grid" id="client-review-list">
               {(showAllReviews ? clientReviews : clientReviews.slice(0, 3)).map(
                 (review) => (
-                  <figure className="review" key={review.name}>
-                    <span className="quote-mark" aria-hidden="true">
-                      “
-                    </span>
-                    <blockquote>{review.text}</blockquote>
+                  <figure className="creator-review" key={review.name}>
                     <figcaption>
                       <Portrait
                         src={review.avatar}
                         name={review.name}
-                        size={36}
+                        size={48}
                       />
                       {review.href ? (
-                        <a href={review.href} target="_blank" rel="noreferrer">
+                        <a className="creator-name" href={review.href} target="_blank" rel="noreferrer">
                           {review.name}
-                          <ArrowUpRight size={14} />
+                          <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
                         </a>
                       ) : (
-                        <span>{review.name}</span>
+                        <span className="creator-name">{review.name}</span>
                       )}
                     </figcaption>
+                    <blockquote>“{review.text}”</blockquote>
                   </figure>
                 ),
               )}
             </div>
             <button
-              className="reviews-expand text-link"
+              className="client-reviews-toggle"
               onClick={() => setShowAllReviews(!showAllReviews)}
               aria-expanded={showAllReviews}
+              aria-controls="client-review-list"
             >
               {showAllReviews
                 ? "Show fewer reviews"
@@ -584,137 +571,20 @@ export default function PortfolioExperience() {
               />
             </button>
           </section>
-          <section id="skills" className="toolkit-section section-space">
-            <div className="content-width toolkit-layout">
-              <div>
-                <h2>
-                  My
-                  <br />
-                  <span>toolkit.</span>
-                </h2>
-                <p>
-                  The languages and tools I use.
-                  <br />
-                  Backend, systems, plugins, and the web.
-                </p>
-              </div>
-              <div className="inventory-panel">
-                <h3>Languages</h3>
-                <div className="inventory-slots">
-                  {skills.map((skill, index) => {
-                    const Icon = skillIcons[index];
-                    return (
-                      <div className="inventory-item" key={skill}>
-                        <span className="inventory-number" aria-hidden="true">
-                          {index + 1}
-                        </span>
-                        <Icon aria-hidden="true" />
-                        <span>{skill}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div id="technologies" className="technology-list">
-                  <h3>Crafted with</h3>
-                  <div>
-                    {technologies.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="systems-list">
-                  <span>Also in the toolkit</span>
-                  <p>
-                    Java 21 <i /> Netty 4 <i /> MySQL
-                  </p>
+          <section id="skills" className="workbench-section section-space" aria-labelledby="toolkit-title">
+            <div className="content-width workbench" style={{ "--tool-color": languageNote.color } as CSSProperties}>
+              <div className="workbench-detail" aria-live="polite" aria-atomic="true">
+                <LanguageIcon className="workbench-emblem" aria-hidden="true" />
+                <div className="workbench-detail-copy">
+                  <h2 id="toolkit-title">{skills[activeLanguage]}</h2>
+                  <p>{languageNote.detail}</p>
+                  <span className="workbench-tools">{languageNote.tools}</span>
                 </div>
               </div>
-            </div>
-          </section>
-          <section
-            id="films"
-            className="films-section content-width section-space"
-            aria-labelledby="films-title"
-          >
-            <div className="section-header">
-              <div>
-                <h2 id="films-title">
-                  Minecraft <span>scenes.</span>
-                </h2>
-                <p>
-                  A few calm Minecraft videos to watch.
-                </p>
+              <LanguageDock active={activeLanguage} onSelect={setActiveLanguage} quiet={quiet} />
+              <div className="workbench-frameworks" id="technologies">
+                <ul>{technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
               </div>
-              <span className="film-credit">Official films by Minecraft</span>
-            </div>
-            <div className="films-grid">
-              {films.map((film) => (
-                <article className="film" key={film.id}>
-                  <div className="film-screen">
-                    {activeFilm === film.id ? (
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0&playsinline=1`}
-                        title={`Minecraft: ${film.scene}`}
-                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      />
-                    ) : (
-                      <button
-                        className="film-poster"
-                        onClick={() => setActiveFilm(film.id)}
-                        aria-label={`Play ${film.scene}`}
-                      >
-                        <Image
-                          src={film.poster}
-                          alt=""
-                          fill
-                          unoptimized
-                          sizes="(max-width: 760px) 100vw, 50vw"
-                        />
-                        <span className="film-play">
-                          <Play size={23} aria-hidden="true" />
-                        </span>
-                        <span className="film-poster-label">Play film</span>
-                      </button>
-                    )}
-                  </div>
-                  <div className="film-caption">
-                    <div>
-                      <h3>{film.title}</h3>
-                      <p>{film.scene} · Minecraft</p>
-                    </div>
-                    {activeFilm === film.id ? (
-                      <button
-                        className="text-link"
-                        onClick={() => setActiveFilm(null)}
-                      >
-                        Close film <X size={16} aria-hidden="true" />
-                      </button>
-                    ) : (
-                      <a
-                        className="text-link"
-                        href={`https://www.youtube.com/watch?v=${film.id}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        YouTube <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                  {activeFilm === film.id && (
-                    <a
-                      className="film-fallback"
-                      href={`https://www.youtube.com/watch?v=${film.id}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Trouble playing? Watch on YouTube{" "}
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  )}
-                </article>
-              ))}
             </div>
           </section>
           <section id="contact" className="contact-section">
@@ -736,18 +606,16 @@ export default function PortfolioExperience() {
               </h2>
               <div>
                 <p>
-                  A plugin, a platform, or something in between.
-                  <br />
-                  Get in touch and let’s talk.
+                  Tell me what you’re building. Let’s talk.
                 </p>
                 <a
                   href={discord}
                   target="_blank"
                   rel="noreferrer"
-                  className="button-primary"
+                  className="nav-contact contact-discord"
                 >
-                  <FaDiscord aria-hidden="true" /> Contact on Discord{" "}
-                  <ArrowUpRight size={18} />
+                  <FaDiscord size={26} aria-hidden="true" /> Let’s talk on Discord
+                  <ArrowUpRight size={20} strokeWidth={3} aria-hidden="true" />
                 </a>
                 <button className="copy-discord" onClick={copyDiscord}>
                   {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -766,28 +634,28 @@ export default function PortfolioExperience() {
             </div>
           </section>
         </main>
-        <footer className="site-footer content-width">
+        <footer className="site-footer">
+          <div className="content-width">
           <div className="footer-top">
             <a className="brand" href="#hero">
               literal<span className="brand-dot">.</span>
             </a>
-            <span>Built by Literal.</span>
             <div>
               <a href={github} target="_blank" rel="noreferrer">
-                GitHub <ArrowUpRight size={14} />
+                <FaGithub size={21} aria-hidden="true" /> GitHub
               </a>
               <a href={discord} target="_blank" rel="noreferrer">
-                Discord <ArrowUpRight size={14} />
+                <FaDiscord size={22} aria-hidden="true" /> Discord
               </a>
               <a
                 href="https://ko-fi.com/itarqos5"
                 target="_blank"
                 rel="noreferrer"
               >
-                Ko-fi <ArrowUpRight size={14} />
+                Ko-fi <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
               </a>
               <a href="#hero" aria-label="Back to top">
-                <ArrowRight className="back-top" size={18} />
+                <ArrowRight className="back-top" size={20} strokeWidth={2.5} />
               </a>
             </div>
           </div>
@@ -812,6 +680,7 @@ export default function PortfolioExperience() {
               </a>
               . Independent portfolio; not affiliated with Mojang or Microsoft.
             </p>
+          </div>
           </div>
         </footer>
       </div>
