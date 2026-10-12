@@ -572,7 +572,7 @@ h2 span {
 }
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 .project {
@@ -615,6 +615,13 @@ h2 span {
   background: #0f1b25d9;
   color: #c5d8e7;
   font-size: 9px;
+}
+.project-archived-tag {
+  border-radius: 999px;
+  color: #f2c46d;
+}
+.project-archived .project-image img {
+  filter: saturate(0.3) brightness(0.85);
 }
 .project-open {
   border-radius: 50%;
@@ -1397,7 +1404,7 @@ h2 span {
   }
   .project-grid {
     gap: 17px;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .project-image {
     height: 235px;

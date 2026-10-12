@@ -44,11 +44,6 @@ const navigation = [
   { label: "Reviews", id: "creator-reviews", icon: MessageSquare },
   { label: "Toolkit", id: "skills", icon: Wrench },
 ];
-const biomes = [
-  "/minecraft/ocean.jpg",
-  "/minecraft/cherry.jpg",
-  "/minecraft/snow.avif",
-];
 const skillIcons = [
   SiJavascript,
   SiTypescript,
@@ -383,7 +378,7 @@ export default function PortfolioExperience() {
             <div className="project-grid">
               {projects.map((project, index) => (
                 <a
-                  className={`project project-${index}`}
+                  className={`project project-${index}${project.archived ? " project-archived" : ""}`}
                   key={project.name}
                   href={project.link}
                   target="_blank"
@@ -391,12 +386,20 @@ export default function PortfolioExperience() {
                 >
                   <div className="project-image">
                     <Image
-                      src={biomes[index]}
+                      src={project.image}
                       alt=""
                       fill
                       unoptimized
                       sizes="(max-width: 760px) 100vw, 50vw"
                     />
+                    {project.archived && (
+                      <span
+                        className="project-kind project-archived-tag"
+                        title="No longer maintained"
+                      >
+                        Archived
+                      </span>
+                    )}
                     <span className="project-open">
                       <ArrowUpRight size={22} strokeWidth={2.5} aria-hidden="true" />
                     </span>

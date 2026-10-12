@@ -1,21 +1,32 @@
 export const projects = [
   {
-    name: "KrakenMC",
-    description: "A multi-threaded Minecraft server and proxy built in Rust.",
-    link: "https://github.com/itarqos5/KrakenMC",
+    name: "Rustwire-MC",
+    description: "A Minecraft networking library written in Rust.",
+    link: "https://github.com/itarqos5/Rustwire-MC",
     tags: ["Rust"],
+    image: "/minecraft/swamp.avif",
   },
   {
     name: "Essentials-MySQL",
     description: "EssentialsX with support for MySQL.",
     link: "https://github.com/itarqos5/Essentials-MySQL",
     tags: ["Java", "MySQL"],
+    image: "/minecraft/cherry.jpg",
   },
   {
     name: "Vector",
     description: "An asymmetric TCP forwarder built on Netty 4 NIO.",
     link: "https://github.com/itarqos5/Vector",
     tags: ["Java", "Netty"],
+    image: "/minecraft/snow.avif",
+  },
+  {
+    name: "KrakenMC",
+    description: "A multi-threaded Minecraft server and proxy built in Rust.",
+    link: "https://github.com/itarqos5/KrakenMC",
+    tags: ["Rust"],
+    image: "/minecraft/ocean.jpg",
+    archived: true,
   },
 ];
 
