@@ -575,6 +575,9 @@ h2 span {
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
+.project-grid .project:first-child {
+  grid-column: 1 / -1;
+}
 .project {
   border-radius: 20px;
   overflow: hidden;
@@ -616,12 +619,9 @@ h2 span {
   color: #c5d8e7;
   font-size: 9px;
 }
-.project-archived-tag {
+.project-role-tag {
   border-radius: 999px;
   color: #f2c46d;
-}
-.project-archived .project-image img {
-  filter: saturate(0.3) brightness(0.85);
 }
 .project-open {
   border-radius: 50%;

@@ -57,8 +57,8 @@ const languageNotes = [
   { color: "#f2d66b", title: "The interactive side.", detail: "JavaScript for the web, with React, Express, and Svelte.", tools: "React · Express · Svelte" },
   { color: "#7bbcf5", title: "A little more structure.", detail: "TypeScript brings types to JavaScript applications and the modern web stack.", tools: "Next.js · React · TypeScript" },
   { color: "#99c9a7", title: "Small scripts. Useful services.", detail: "Python for scripts and backend services, with Django, FastAPI, and Flask.", tools: "Django · FastAPI · Flask" },
-  { color: "#eba88a", title: "Closer to the metal.", detail: "KrakenMC brings a Minecraft server and proxy together in Rust.", tools: "KrakenMC · Server infrastructure" },
-  { color: "#e8b47a", title: "Behind the blocks.", detail: "Minecraft plugins, MySQL support, and networking with Netty. Java is behind Essentials-MySQL and Vector.", tools: "Java 21 · Netty 4 · MySQL" },
+  { color: "#eba88a", title: "Closer to the metal.", detail: "Rustwire-MC handles Minecraft networking in Rust, and I contribute to Horizon, a Rust rewrite of Minecraft: Java Edition.", tools: "Rustwire-MC · Horizon" },
+  { color: "#e8b47a", title: "Behind the blocks.", detail: "Minecraft plugins and networking with Netty. Java is behind my plugin work and Vector.", tools: "Java 21 · Netty 4" },
   { color: "#c2a5ee", title: "Another tool for the job.", detail: "C# is part of my language toolkit, alongside Java and C++.", tools: "C# · Application development" },
   { color: "#91b9e8", title: "Down to the details.", detail: "C++ rounds out the systems side of my language toolkit.", tools: "C++ · Systems programming" },
 ];
@@ -378,7 +378,7 @@ export default function PortfolioExperience() {
             <div className="project-grid">
               {projects.map((project, index) => (
                 <a
-                  className={`project project-${index}${project.archived ? " project-archived" : ""}`}
+                  className={`project project-${index}`}
                   key={project.name}
                   href={project.link}
                   target="_blank"
@@ -392,12 +392,9 @@ export default function PortfolioExperience() {
                       unoptimized
                       sizes="(max-width: 760px) 100vw, 50vw"
                     />
-                    {project.archived && (
-                      <span
-                        className="project-kind project-archived-tag"
-                        title="No longer maintained"
-                      >
-                        Archived
+                    {project.role && (
+                      <span className="project-kind project-role-tag">
+                        {project.role}
                       </span>
                     )}
                     <span className="project-open">
