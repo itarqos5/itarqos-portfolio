@@ -6,16 +6,22 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   display: "swap",
 });
+const description =
+  "Minecraft plugins, server infrastructure, and web development. Explore Literal's projects, contributions, and client reviews.";
 export const metadata: Metadata = {
-  title: "Literal: Developer & Systems Architect",
-  description:
-    "Minecraft plugins, server infrastructure, and web development. Explore Literal's projects, contributions, and client reviews.",
+  metadataBase: new URL("https://www.literaluu.xyz"),
+  title: "Literal: Minecraft Plugin & Full-Stack Developer",
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Literal: Developer Portfolio",
-    description:
-      "Minecraft plugins, server infrastructure, and web development.",
-    images: ["/profile.png"],
+    title: "Literal: Minecraft Plugin & Full-Stack Developer",
+    description,
+    url: "/",
+    siteName: "Literal",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Literal: Minecraft plugins, server infrastructure, and websites" }],
   },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/profile.png" },
 };
 export default function RootLayout({

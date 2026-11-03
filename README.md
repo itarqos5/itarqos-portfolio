@@ -1,6 +1,6 @@
 # Literal portfolio
 
-A Minecraft-inspired portfolio built with Next.js, React, and Framer Motion. Project, organization, review, and technology content lives in `lib/portfolio-data.ts`; the page is rendered by `components/PortfolioExperience.tsx`.
+A Minecraft-inspired portfolio built with Next.js, React, and Framer Motion. Project, organization, review, and technology content lives in `lib/portfolio-data.ts`; `components/PortfolioExperience.tsx` puts the page together from one component per section.
 
 ## Local preview
 

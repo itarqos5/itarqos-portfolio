@@ -33,3 +33,11 @@ Videos use click-to-load YouTube privacy-enhanced embeds. No video file was gene
 Original: https://cdn.modrinth.com/data/HVnmMxH1/images/8434da89fc850fa2af2917c1fb4e82ed9e7ef1e9.jpeg
 
 Native dimensions: 1920 × 1080. Converted to WebP at quality 96 with no resizing, generated detail, or added blur. Replaces the earlier ocean upscale in the hero; earlier derivatives are retained but unused. Footer credits link to the shader gallery.
+
+## Removed sources
+
+`ocean.jpg`, `cherry.jpg` and `swamp-4k-soft.webp` were no longer used and have been removed. `ocean-4k-soft.webp`, derived from `ocean.jpg`, is still used by the 404 page.
+
+## Plugin showcase
+
+`public/showcase/rings-smp.mp4` is the Rings SMP channel's "Rings SMP Little Showcase" (https://youtu.be/aodvqVLiyGY), self-hosted so the site keeps working if the upload is removed. The poster is a frame from the same video.

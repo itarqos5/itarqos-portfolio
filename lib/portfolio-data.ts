@@ -1,3 +1,6 @@
+export const discord = "https://discord.com/users/1179751802393079838";
+export const github = "https://github.com/itarqos5";
+
 export const projects = [
   {
     name: "Horizon",
@@ -21,6 +24,17 @@ export const projects = [
     link: "https://github.com/itarqos5/Vector",
     tags: ["Java", "Netty"],
     image: "/minecraft/snow.avif",
+  },
+];
+
+export const showcases = [
+  {
+    name: "Rings SMP",
+    description:
+      "An SMP plugin where every player gets one of nine rings, each with a passive and two abilities. Gameplay footage from the server.",
+    video: "/showcase/rings-smp.mp4",
+    poster: "/showcase/rings-smp.webp",
+    tags: ["Java", "Paper"],
   },
 ];
 

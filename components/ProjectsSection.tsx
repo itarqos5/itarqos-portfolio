@@ -1,34 +1,80 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-
-const projects = [
-  { name: "KrakenMC", description: "A multi-threaded Minecraft server and proxy built in Rust.", link: "https://github.com/itarqos5/KrakenMC", tags: ["Rust", "Minecraft", "Proxy", "Multi-threaded"] },
-  { name: "Essentials-MySQL", description: "EssentialsX with support for MySQL.", link: "https://github.com/itarqos5/Essentials-MySQL", tags: ["Java", "MySQL", "Minecraft", "Plugin"] },
-  { name: "Vector", description: "An asymmetric TCP forwarder built on Netty 4 NIO.", link: "https://github.com/itarqos5/Vector", tags: ["Java", "Netty 4 NIO", "Networking", "TCP"] },
-];
+import Image from "next/image";
+import { ArrowUpRight, Code2 } from "lucide-react";
+import { FaJava } from "react-icons/fa6";
+import { SiMysql, SiRust } from "react-icons/si";
+import Portrait from "@/components/Portrait";
+import { contributions, projects } from "@/lib/portfolio-data";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="section-shell section-line">
-      <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-        <div>
-          <h2 className="section-heading">Featured work</h2>
-          <p className="mt-7 max-w-sm leading-7 text-neutral-400">Three public projects across game infrastructure, databases, and networking.</p>
-        </div>
-        <div className="border-t border-white/20">
-          {projects.map((project, index) => (
-            <motion.a key={project.name} href={project.link} target="_blank" rel="noreferrer" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-15%" }} transition={{ duration: 0.55, delay: index * 0.08 }} className="group grid gap-5 border-b border-white/20 py-8 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <h3 className="display-type text-4xl md:text-5xl">{project.name}</h3>
-                <p className="mt-3 max-w-[60ch] text-sm leading-6 text-neutral-400">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{project.tags.map((tag) => <span key={tag} className="micro-type text-neutral-500">{tag}</span>)}</div>
+    <section
+      id="projects"
+      className="work-section content-width section-space"
+      aria-labelledby="work-title"
+    >
+      <div className="projects-heading">
+          <h2 id="work-title">
+            My <span>projects.</span>
+          </h2>
+      </div>
+      <div className="project-grid">
+        {projects.map((project, index) => (
+          <a
+            className={`project project-${index}`}
+            key={project.name}
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div className="project-image">
+              <Image
+                src={project.image}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 100vw, 50vw"
+              />
+              {project.role && (
+                <span className="project-kind project-role-tag">
+                  {project.role}
+                </span>
+              )}
+              <span className="project-open">
+                <ArrowUpRight size={22} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+            </div>
+            <div className="project-info">
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
+              <div className="project-stack" aria-label="Technology stack">
+                {project.tags.map((tag) => {
+                  const Icon = tag === "Rust" ? SiRust : tag === "Java" ? FaJava : tag === "MySQL" ? SiMysql : Code2;
+                  return <span key={tag}><Icon size={18} aria-hidden="true" />{tag}</span>;
+                })}
               </div>
-              <ArrowUpRight className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </motion.a>
-          ))}
+            </div>
+          </a>
+        ))}
+      </div>
+      <div className="contributions">
+        <div className="contributions-intro">
+          <h3>Mod contributions.</h3>
         </div>
+        {contributions.map((mod) => (
+          <a
+            href={mod.link}
+            key={mod.name}
+            target="_blank"
+            rel="noreferrer"
+            className="mod-link"
+          >
+            <Portrait src={mod.icon} name={mod.name} size={48} />
+            <div>
+              <h4>{mod.name}</h4>
+              <p>{mod.name === "wWaypoints" ? "Waypoints for Minecraft" : "Tools for Minecraft creators"}</p>
+            </div>
+            <ArrowUpRight size={21} strokeWidth={2.5} aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </section>
   );
