@@ -70,7 +70,7 @@ export default function ProjectsSection() {
             <Portrait src={mod.icon} name={mod.name} size={48} />
             <div>
               <h4>{mod.name}</h4>
-              <p>{mod.name === "wWaypoints" ? "Waypoints for Minecraft" : "Tools for Minecraft creators"}</p>
+              <p>{mod.summary}</p>
             </div>
             <ArrowUpRight size={21} strokeWidth={2.5} aria-hidden="true" />
           </a>

@@ -42,14 +42,23 @@ export const contributions = [
   {
     name: "wWaypoints",
     description: "The best waypoints mod.",
+    summary: "Waypoints for Minecraft",
     icon: "/wwaypoints.webp",
     link: "https://modrinth.com/mod/wwaypoints",
   },
   {
     name: "NPC Studio",
     description: "Be the director of your best thumbnail yet.",
+    summary: "Tools for Minecraft creators",
     icon: "https://cdn.modrinth.com/data/DYtNBtIy/0b759a803c347d1d59022c78deea800e33be7462_96.webp",
     link: "https://modrinth.com/mod/npc-studio",
+  },
+  {
+    name: "Flashback Studio",
+    description: "An addon to Flashback that lets you add actors after a shot has been taken, and more.",
+    summary: "Actors for Flashback replays",
+    icon: "https://cdn.modrinth.com/data/qT8iWyUR/cc8af4b46d6903fe986a267814c0aa9ac29d8139_96.webp",
+    link: "https://modrinth.com/mod/flashback-studio",
   },
 ];
 
