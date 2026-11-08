@@ -20,7 +20,7 @@ export default function ProjectsSection() {
       <div className="project-grid">
         {projects.map((project, index) => (
           <a
-            className={`project project-${index}`}
+            className={`project project-${index} spotlight`}
             key={project.name}
             href={project.link}
             target="_blank"
@@ -65,7 +65,7 @@ export default function ProjectsSection() {
             key={mod.name}
             target="_blank"
             rel="noreferrer"
-            className="mod-link"
+            className="mod-link spotlight"
           >
             <Portrait src={mod.icon} name={mod.name} size={48} />
             <div>

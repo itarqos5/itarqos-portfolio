@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
+import RotatingText from "@/components/bits/RotatingText";
 import { discord } from "@/lib/portfolio-data";
 
 export default function HeroSection({
@@ -50,7 +51,12 @@ export default function HeroSection({
           Full-stack developer. Minecraft enthusiast.
         </p>
         <p className="hero-description">
-          I build Minecraft plugins, server infrastructure, and websites.
+          I build{" "}
+          <RotatingText
+            texts={["Minecraft plugins", "server infrastructure", "websites"]}
+            quiet={quiet}
+          />
+          .
         </p>
         <div className="hero-actions">
           <a href="#projects" className="button-secondary">

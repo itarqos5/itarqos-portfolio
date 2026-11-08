@@ -1,6 +1,8 @@
 "use client";
 import { useRef } from "react";
 import { MotionConfig, useReducedMotion } from "framer-motion";
+import ClickSpark from "@/components/bits/ClickSpark";
+import useSpotlight from "@/components/bits/useSpotlight";
 import ClientReviews from "@/components/ClientReviews";
 import ContactSection from "@/components/ContactSection";
 import CreatorReviews from "@/components/CreatorReviews";
@@ -15,6 +17,7 @@ import ToolkitSection from "@/components/ToolkitSection";
 export default function PortfolioExperience() {
   const quiet = !!useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
+  useSpotlight();
   return (
     <MotionConfig reducedMotion={quiet ? "always" : "user"}>
       <div className={`site-shell${quiet ? " motion-paused" : ""}`}>
@@ -33,6 +36,7 @@ export default function PortfolioExperience() {
           <ContactSection />
         </main>
         <SiteFooter />
+        <ClickSpark />
       </div>
     </MotionConfig>
   );
