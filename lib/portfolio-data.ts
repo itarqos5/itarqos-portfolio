@@ -1,26 +1,75 @@
 export const discord = "https://discord.com/users/1179751802393079838";
 export const github = "https://github.com/itarqos5";
 
+export const stats = [
+  { value: 6, suffix: "", label: "years building" },
+  { value: 20, suffix: "+", label: "plugins delivered" },
+  { value: 10, suffix: "+", label: "servers worked with" },
+  { value: 4.7, suffix: "/5", label: "average client rating", decimals: 1 },
+];
+
+export const services = [
+  {
+    icon: "server",
+    title: "Backend systems",
+    description: "APIs, leaderboards, sync services and the infrastructure behind them.",
+    tools: "Go · Rust",
+  },
+  {
+    icon: "globe",
+    title: "Websites & front ends",
+    description: "Fast, polished sites for servers, communities and products.",
+    tools: "Next.js · React · TypeScript",
+  },
+  {
+    icon: "pickaxe",
+    title: "Plugins & mods",
+    description: "Custom gameplay, abilities, world generation and creator tools.",
+    tools: "Java · Paper · Fabric",
+  },
+  {
+    icon: "bot",
+    title: "Discord bots",
+    description: "Bots that connect a community to its server, website and data.",
+    tools: "TypeScript · Python · Go",
+  },
+];
+
 export const projects = [
   {
     name: "Horizon",
     description:
-      "Minecraft: Java Edition rewritten from scratch in Rust and checked against the original game with differential test harnesses.",
+      "Minecraft: Java Edition rewritten in Rust and checked against the real game with hundreds of differential tests. It already runs faster than Java Edition on the same machine.",
+    highlights: [
+      "Optimizing the rendering pipeline",
+      "LOD system for distant terrain",
+      "Particles and visual effects",
+    ],
     link: "https://github.com/horizon-rust/horizon",
     tags: ["Rust", "wgpu"],
-    image: "/minecraft/beach.webp",
+    image: "/projects/horizon.webp",
     role: "Contributor",
   },
   {
     name: "Rustwire-MC",
-    description: "A Minecraft networking library written in Rust.",
+    description:
+      "A lean Minecraft: Java Edition networking library in Rust, covering the protocol from 1.20 to 26.2.",
+    highlights: [
+      "Zero runtime dependencies in the minimal build",
+      "Login, encryption, compression, chunks and NBT",
+    ],
     link: "https://github.com/itarqos5/Rustwire-MC",
     tags: ["Rust"],
     image: "/minecraft/swamp.avif",
   },
   {
     name: "Vector",
-    description: "An asymmetric TCP forwarder built on Netty 4 NIO.",
+    description:
+      "A low-latency TCP forwarder that routes Minecraft traffic between regions for large networks.",
+    highlights: [
+      "Non-blocking Netty 4 NIO with pooled buffers",
+      "Built for 1,000+ concurrent players",
+    ],
     link: "https://github.com/itarqos5/Vector",
     tags: ["Java", "Netty"],
     image: "/minecraft/snow.avif",
@@ -68,6 +117,7 @@ export const servers = [
     icon: "/unstable-network.png",
     status: "Working",
     role: "Developer",
+    work: "Terrain generation for the network’s Far Lands.",
   },
   {
     name: "Niche Tiers",
@@ -75,6 +125,7 @@ export const servers = [
     status: "Working",
     role: "Developer",
     website: "https://tiers.literaluu.xyz",
+    work: "The website and backend behind the tier leaderboard, plus the Discord bot.",
   },
   {
     name: "Striker's Dev Team",
@@ -87,13 +138,14 @@ export const servers = [
     icon: "https://cdn.discordapp.com/icons/1373123900354854932/4c6f3e65abba17d9d806b8f068703986.webp?size=1024",
     status: "Working",
     role: "Developer",
-    description: "A mod development studio.",
+    work: "Backend for wWaypoints sharing, and faster terrain generation for wWorldMap, which is still in development.",
   },
   {
     name: "Minecraft Design Hub",
     icon: "https://cdn.discordapp.com/icons/972091816004444170/f4457c7980f91b0bbbc2ecb7af0f0ecf.webp?size=1024",
     status: "Working",
     role: "Developer",
+    work: "Worked on the NPC Studio mod and the MDH Sage and MDH Vision Discord bots.",
   },
   {
     name: "MonkeySMP",
@@ -197,6 +249,7 @@ export const skills = [
   "JavaScript",
   "TypeScript",
   "Python",
+  "Go",
   "Rust",
   "Java",
   "C#",

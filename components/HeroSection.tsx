@@ -4,8 +4,9 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
+import CountUp from "@/components/bits/CountUp";
 import RotatingText from "@/components/bits/RotatingText";
-import { discord } from "@/lib/portfolio-data";
+import { discord, stats } from "@/lib/portfolio-data";
 
 export default function HeroSection({
   heroRef,
@@ -48,12 +49,12 @@ export default function HeroSection({
           <span className="hero-name">Literal.</span>
         </h1>
         <p className="hero-role">
-          Full-stack developer. Minecraft enthusiast.
+          Backend, web &amp; Minecraft developer.
         </p>
         <p className="hero-description">
           I build{" "}
           <RotatingText
-            texts={["Minecraft plugins", "server infrastructure", "websites"]}
+            texts={["backend systems", "websites", "Minecraft mods", "plugins", "Discord bots"]}
             quiet={quiet}
           />
           .
@@ -72,6 +73,17 @@ export default function HeroSection({
             <ArrowUpRight size={20} strokeWidth={3} aria-hidden="true" />
           </a>
         </div>
+        <dl className="hero-stats">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dd>
+                <CountUp to={stat.value} decimals={stat.decimals} quiet={quiet} />
+                {stat.suffix}
+              </dd>
+              <dt>{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

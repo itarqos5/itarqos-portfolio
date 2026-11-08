@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import ClickSpark from "@/components/bits/ClickSpark";
 import useSpotlight from "@/components/bits/useSpotlight";
+import AboutSection from "@/components/AboutSection";
 import ClientReviews from "@/components/ClientReviews";
 import ContactSection from "@/components/ContactSection";
 import CreatorReviews from "@/components/CreatorReviews";
@@ -27,6 +28,7 @@ export default function PortfolioExperience() {
         <SiteHeader heroRef={heroRef} quiet={quiet} />
         <main id="main">
           <HeroSection heroRef={heroRef} quiet={quiet} />
+          <AboutSection />
           <ProjectsSection />
           <PluginShowcase />
           <ServersSection />

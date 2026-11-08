@@ -45,6 +45,11 @@ export default function ProjectsSection() {
             <div className="project-info">
               <h3>{project.name}</h3>
               <p>{project.description}</p>
+              {project.highlights && (
+                <ul className="project-highlights">
+                  {project.highlights.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
               <div className="project-stack" aria-label="Technology stack">
                 {project.tags.map((tag) => {
                   const Icon = tag === "Rust" ? SiRust : tag === "Java" ? FaJava : tag === "MySQL" ? SiMysql : Code2;
