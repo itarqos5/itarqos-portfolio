@@ -41,14 +41,14 @@ export const projects = [
     description:
       "Minecraft: Java Edition rewritten in Rust and checked against the real game with hundreds of differential tests. It already runs faster than Java Edition on the same machine.",
     highlights: [
-      "Optimizing the rendering pipeline",
-      "LOD system for distant terrain",
-      "Particles and visual effects",
+      "Optimized the rendering pipeline",
+      "Optimized the LOD system for distant terrain",
+      "Worked on particles and visual effects",
     ],
     link: "https://github.com/horizon-rust/horizon",
     tags: ["Rust", "wgpu"],
     image: "/projects/horizon.webp",
-    role: "Contributor",
+    role: "Former team member",
   },
   {
     name: "Rustwire-MC",

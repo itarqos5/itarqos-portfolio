@@ -21,7 +21,7 @@ const languageNotes = [
   { color: "#7bbcf5", title: "A little more structure.", detail: "TypeScript and Next.js are my go-to for front ends, from server websites to dashboards.", tools: "Next.js · React · TypeScript" },
   { color: "#99c9a7", title: "Small scripts. Useful services.", detail: "Python for scripts and backend services, with Django, FastAPI, and Flask.", tools: "Django · FastAPI · Flask" },
   { color: "#7fd3e0", title: "Backends that stay up.", detail: "Go is what I reach for on backend services: APIs, leaderboards and the systems behind Discord bots.", tools: "APIs · Services · Bots" },
-  { color: "#eba88a", title: "Closer to the metal.", detail: "Rust for backends and anything performance-critical. I wrote Rustwire-MC and work on Horizon’s rendering, LOD and particles.", tools: "Rustwire-MC · Horizon" },
+  { color: "#eba88a", title: "Closer to the metal.", detail: "Rust for backends and anything performance-critical. I wrote Rustwire-MC and worked on Horizon’s rendering, LOD and particles.", tools: "Rustwire-MC · Horizon" },
   { color: "#e8b47a", title: "Behind the blocks.", detail: "Minecraft plugins and networking with Netty. Java is behind my plugin work and Vector.", tools: "Java 21 · Netty 4" },
   { color: "#c2a5ee", title: "Another tool for the job.", detail: "C# is part of my language toolkit, alongside Java and C++.", tools: "C# · Application development" },
   { color: "#91b9e8", title: "Down to the details.", detail: "C++ rounds out the systems side of my language toolkit.", tools: "C++ · Systems programming" },
