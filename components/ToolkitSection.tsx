@@ -24,7 +24,7 @@ const languageNotes = [
   { color: "#eba88a", title: "Closer to the metal.", detail: "Rust for backends and anything performance-critical. I wrote Rustwire-MC and worked on Horizon’s rendering, LOD and particles.", tools: "Rustwire-MC · Horizon" },
   { color: "#e8b47a", title: "Behind the blocks.", detail: "Minecraft plugins and networking with Netty. Java is behind my plugin work and Vector.", tools: "Java 21 · Netty 4" },
   { color: "#c2a5ee", title: "Another tool for the job.", detail: "C# is part of my language toolkit, alongside Java and C++.", tools: "C# · Application development" },
-  { color: "#91b9e8", title: "Down to the details.", detail: "C++ rounds out the systems side of my language toolkit.", tools: "C++ · Systems programming" },
+  { color: "#91b9e8", title: "Down to the details.", detail: "C++ is where Falcon lives: a Minecraft: Java Edition client rebuilt from scratch, with its terrain, renderer and LOD system written by hand.", tools: "Falcon · C++20 · OpenGL" },
 ];
 function LanguageDock({ active, onSelect, quiet }: {
   active: number;

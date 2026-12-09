@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { FaJava } from "react-icons/fa6";
-import { SiMysql, SiRust } from "react-icons/si";
+import { SiCplusplus, SiMysql, SiOpengl, SiRust } from "react-icons/si";
 import Portrait from "@/components/Portrait";
 import { contributions, projects } from "@/lib/portfolio-data";
 
@@ -20,7 +20,7 @@ export default function ProjectsSection() {
       <div className="project-grid">
         {projects.map((project, index) => (
           <a
-            className={`project project-${index} spotlight`}
+            className={`project project-${index}${project.featured ? " project-featured" : ""} spotlight`}
             key={project.name}
             href={project.link}
             target="_blank"
@@ -52,7 +52,13 @@ export default function ProjectsSection() {
               )}
               <div className="project-stack" aria-label="Technology stack">
                 {project.tags.map((tag) => {
-                  const Icon = tag === "Rust" ? SiRust : tag === "Java" ? FaJava : tag === "MySQL" ? SiMysql : Code2;
+                  const Icon =
+                    tag === "Rust" ? SiRust
+                    : tag === "Java" ? FaJava
+                    : tag === "MySQL" ? SiMysql
+                    : tag === "C++" ? SiCplusplus
+                    : tag === "OpenGL" ? SiOpengl
+                    : Code2;
                   return <span key={tag}><Icon size={18} aria-hidden="true" />{tag}</span>;
                 })}
               </div>

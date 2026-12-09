@@ -41,3 +41,7 @@ Native dimensions: 1920 × 1080. Converted to WebP at quality 96 with no resizin
 ## Plugin showcase
 
 `public/showcase/rings-smp.mp4` is the Rings SMP channel's "Rings SMP Little Showcase" (https://youtu.be/aodvqVLiyGY), self-hosted so the site keeps working if the upload is removed. The poster is a frame from the same video.
+
+## Project images
+
+`public/projects/falcon.webp` is a frame rendered by Falcon, taken from the project's own site at https://falcon.literaluu.xyz/world.jpg and converted to WebP at quality 88 with no resizing or generated detail.

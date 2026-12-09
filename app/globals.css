@@ -452,7 +452,7 @@ h2 span {
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
-.project-grid .project:first-child {
+.project-grid .project-featured {
   grid-column: 1 / -1;
 }
 .project {
@@ -1606,19 +1606,19 @@ h2 span {
   padding-top: 18px;
 }
 @media (min-width: 761px) {
-  .project-grid .project:first-child {
+  .project-grid .project-featured {
     flex-direction: row;
     min-height: 360px;
   }
-  .project-grid .project:first-child .project-image {
+  .project-grid .project-featured .project-image {
     flex: 1.4;
     height: auto;
   }
-  .project-grid .project:first-child .project-info {
+  .project-grid .project-featured .project-info {
     flex: 1;
     padding: 34px;
   }
-  .project-grid .project:first-child .project-info h3 {
+  .project-grid .project-featured .project-info h3 {
     font-size: 30px;
   }
 }

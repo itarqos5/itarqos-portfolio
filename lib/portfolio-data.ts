@@ -37,6 +37,20 @@ export const services = [
 
 export const projects = [
   {
+    name: "Falcon",
+    description:
+      "Minecraft: Java Edition 26.3 rewritten as a native C++ client with its own launcher, no Java runtime and the game’s own menus. In the same test it reached a world about 3x faster and used about 6x less memory than the Java client.",
+    highlights: [
+      "Starts in 16 MB in the menus; a 32-chunk world settles at about 1 GB",
+      "Its own terrain generator, diffed against the real game block by block: 98.8% of surface columns on one seed",
+      "Back-face and leaf-detail culling took a 32-chunk forest from 10.5 ms to 6.5 ms a frame",
+    ],
+    link: "https://falcon.literaluu.xyz",
+    tags: ["C++", "OpenGL"],
+    image: "/projects/falcon.webp",
+    featured: true,
+  },
+  {
     name: "Horizon",
     description:
       "Minecraft: Java Edition rewritten in Rust and checked against the real game with hundreds of differential tests. It already runs faster than Java Edition on the same machine.",
@@ -49,6 +63,7 @@ export const projects = [
     tags: ["Rust", "wgpu"],
     image: "/projects/horizon.webp",
     role: "Former team member",
+    featured: true,
   },
   {
     name: "Rustwire-MC",
