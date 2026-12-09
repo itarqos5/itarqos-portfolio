@@ -46,7 +46,7 @@ export const projects = [
       "Back-face and leaf-detail culling took a 32-chunk forest from 10.5 ms to 6.5 ms a frame",
     ],
     link: "https://falcon.literaluu.xyz",
-    tags: ["C++", "OpenGL"],
+    tags: ["C++", "OpenGL", "Vulkan"],
     image: "/projects/falcon.webp",
     featured: true,
   },

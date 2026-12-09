@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { FaJava } from "react-icons/fa6";
-import { SiCplusplus, SiMysql, SiOpengl, SiRust } from "react-icons/si";
+import { SiCplusplus, SiMysql, SiOpengl, SiRust, SiVulkan } from "react-icons/si";
 import Portrait from "@/components/Portrait";
 import { contributions, projects } from "@/lib/portfolio-data";
 
@@ -58,6 +58,7 @@ export default function ProjectsSection() {
                     : tag === "MySQL" ? SiMysql
                     : tag === "C++" ? SiCplusplus
                     : tag === "OpenGL" ? SiOpengl
+                    : tag === "Vulkan" ? SiVulkan
                     : Code2;
                   return <span key={tag}><Icon size={18} aria-hidden="true" />{tag}</span>;
                 })}
