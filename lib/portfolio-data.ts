@@ -41,7 +41,7 @@ export const projects = [
     description:
       "Minecraft: Java Edition 26.3 rewritten as a native C++ client with its own launcher, no Java runtime and the game’s own menus. In the same test it reached a world about 3x faster and used about 6x less memory than the Java client.",
     highlights: [
-      "Starts in 16 MB in the menus; a 32-chunk world settles at about 1 GB",
+      "Starts in 16 MB in the menus; a 32-chunk world settles at about 200 MB",
       "Its own terrain generator, diffed against the real game block by block: 98.8% of surface columns on one seed",
       "Back-face and leaf-detail culling took a 32-chunk forest from 10.5 ms to 6.5 ms a frame",
     ],
