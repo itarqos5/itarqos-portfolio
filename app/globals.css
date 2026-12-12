@@ -1458,7 +1458,7 @@ h2 span {
 }
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   justify-content: center;
   gap: 0;
   margin: 44px auto 0;
@@ -1473,14 +1473,14 @@ h2 span {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 28px;
+  padding: 0 24px;
 }
 .hero-stats > div + div {
   border-left: 1px solid #8bd2f322;
 }
 .hero-stats dd {
   font-family: "Lilita One", sans-serif;
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.1;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -1654,9 +1654,36 @@ h2 span {
   font-size: 19px;
   font-weight: 650;
 }
-.experience-head span {
+.experience-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 7px;
+  margin-top: 3px;
   font-size: 12px;
+}
+.experience-meta > span {
   color: var(--accent);
+}
+.experience-meta > span + span::before {
+  content: "·";
+  margin-right: 7px;
+  color: #7f96a6;
+}
+.experience-meta .experience-status,
+.experience-meta .experience-members {
+  color: #9db4c4;
+}
+.experience-mark {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  border: 1.5px solid #7f96a6;
+}
+.experience-mark.is-current {
+  border-color: #85bbe7;
+  background: #85bbe7;
 }
 .experience-head a {
   display: grid;
@@ -1686,6 +1713,20 @@ h2 span {
     grid-row: auto;
     grid-column: 1 / -1;
   }
+  .hero-stats {
+    grid-template-columns: repeat(3, auto);
+    row-gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-stats > div {
+    padding: 0 20px;
+  }
+  .hero-stats > div:nth-child(3n + 1) {
+    border-left: 0;
+  }
+  .hero-stats dd {
+    font-size: 30px;
+  }
 }
 @media (max-width: 760px) {
   .hero-stats {
@@ -1696,7 +1737,10 @@ h2 span {
   .hero-stats > div {
     padding: 0 18px;
   }
-  .hero-stats > div:nth-child(3) {
+  .hero-stats > div:nth-child(3n + 1) {
+    border-left: 1px solid #8bd2f322;
+  }
+  .hero-stats > div:nth-child(2n + 1) {
     border-left: 0;
   }
   .hero-stats dd {

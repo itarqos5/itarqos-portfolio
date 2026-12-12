@@ -1,13 +1,6 @@
 export const discord = "https://discord.com/users/1179751802393079838";
 export const github = "https://github.com/itarqos5";
 
-export const stats = [
-  { value: 6, suffix: "", label: "years building" },
-  { value: 20, suffix: "+", label: "plugins delivered" },
-  { value: 10, suffix: "+", label: "servers worked with" },
-  { value: 4.7, suffix: "/5", label: "average client rating", decimals: 1 },
-];
-
 export const services = [
   {
     icon: "server",
@@ -126,21 +119,35 @@ export const contributions = [
   },
 ];
 
-export const servers = [
+export type ServerRecord = {
+  name: string;
+  icon: string;
+  status: "Working" | "Resigned" | "Term ended";
+  role: string;
+  members?: number;
+  website?: string;
+  work?: string;
+  featured?: boolean;
+};
+
+export const servers: ServerRecord[] = [
   {
     name: "Unstable Network",
     icon: "/unstable-network.png",
-    status: "Working",
-    role: "Developer",
+    status: "Resigned",
+    role: "Resigned Developer",
+    members: 7000,
     work: "Terrain generation for the network’s Far Lands.",
+    featured: true,
   },
   {
     name: "Niche Tiers",
     icon: "/niche-tiers.png",
-    status: "Working",
-    role: "Developer",
-    website: "https://tiers.literaluu.xyz",
+    status: "Resigned",
+    role: "Resigned Developer",
+    members: 750,
     work: "The website and backend behind the tier leaderboard, plus the Discord bot.",
+    featured: true,
   },
   {
     name: "Striker's Dev Team",
@@ -151,16 +158,29 @@ export const servers = [
   {
     name: "wSmoothie's Blender",
     icon: "https://cdn.discordapp.com/icons/1373123900354854932/4c6f3e65abba17d9d806b8f068703986.webp?size=1024",
-    status: "Working",
+    status: "Term ended",
     role: "Developer",
+    members: 1500,
     work: "Backend for wWaypoints sharing, and faster terrain generation for wWorldMap, which is still in development.",
+    featured: true,
   },
   {
     name: "Minecraft Design Hub",
     icon: "https://cdn.discordapp.com/icons/972091816004444170/f4457c7980f91b0bbbc2ecb7af0f0ecf.webp?size=1024",
     status: "Working",
     role: "Developer",
+    members: 8500,
     work: "Worked on the NPC Studio mod and the MDH Sage and MDH Vision Discord bots.",
+    featured: true,
+  },
+  {
+    name: "MAGHREB SMP",
+    icon: "https://cdn.discordapp.com/icons/1369653377319043114/a_55e413b348255ff6c269f52d45e309f0.webp?size=1024",
+    status: "Working",
+    role: "Developer",
+    members: 4800,
+    website: "https://discord.gg/msmp",
+    featured: true,
   },
   {
     name: "MonkeySMP",
@@ -192,6 +212,31 @@ export const servers = [
     status: "Resigned",
     role: "",
   },
+];
+
+/** "7K", "750", "1.5K" — how Discord shows a server's size. */
+export function formatMembers(count: number) {
+  if (count < 1000) return `${count}`;
+  const thousands = count / 1000;
+  return `${Number.isInteger(thousands) ? thousands : thousands.toFixed(1)}K`;
+}
+
+const memberTotal = servers.reduce(
+  (total, server) => total + (server.members ?? 0),
+  0,
+);
+
+export const stats = [
+  { value: 6, suffix: "", label: "years building" },
+  { value: 20, suffix: "+", label: "plugins delivered" },
+  {
+    value: Math.floor(memberTotal / 100) / 10,
+    suffix: "K",
+    label: "members across servers",
+    decimals: 1,
+  },
+  { value: 10, suffix: "+", label: "servers worked with" },
+  { value: 4.7, suffix: "/5", label: "average client rating", decimals: 1 },
 ];
 
 export const reviews = [

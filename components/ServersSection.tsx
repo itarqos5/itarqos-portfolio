@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import Portrait from "@/components/Portrait";
-import { servers } from "@/lib/portfolio-data";
+import { formatMembers, servers } from "@/lib/portfolio-data";
 
 export default function ServersSection() {
-  const featured = servers.filter((server) => server.work);
-  const others = servers.filter((server) => !server.work);
+  const featured = servers.filter((server) => server.featured);
+  const others = servers.filter((server) => !server.featured);
   return (
     <section
       id="servers"
@@ -18,28 +18,48 @@ export default function ServersSection() {
           </h2>
         </div>
         <div className="experience-grid">
-          {featured.map((server) => (
-            <article className="experience-card spotlight" key={server.name}>
-              <div className="experience-head">
-                <Portrait src={server.icon} name={server.name} size={48} />
-                <div>
-                  <h3>{server.name}</h3>
-                  <span>{server.role || "Developer"}</span>
+          {featured.map((server) => {
+            const role = server.role || "Developer";
+            const showStatus = !role
+              .toLowerCase()
+              .includes(server.status.toLowerCase());
+            return (
+              <article className="experience-card spotlight" key={server.name}>
+                <div className="experience-head">
+                  <Portrait src={server.icon} name={server.name} size={48} />
+                  <div>
+                    <h3>{server.name}</h3>
+                    <div className="experience-meta">
+                      <i
+                        className={`experience-mark${server.status === "Working" ? " is-current" : ""}`}
+                        aria-hidden="true"
+                      />
+                      <span>{role}</span>
+                      {showStatus && (
+                        <span className="experience-status">{server.status}</span>
+                      )}
+                      {server.members !== undefined && (
+                        <span className="experience-members">
+                          {formatMembers(server.members)} members
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  {server.website && (
+                    <a
+                      href={server.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visit ${server.name}`}
+                    >
+                      <ArrowUpRight size={20} strokeWidth={2.5} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
-                {server.website && (
-                  <a
-                    href={server.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Visit ${server.name}`}
-                  >
-                    <ArrowUpRight size={20} strokeWidth={2.5} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-              <p>{server.work}</p>
-            </article>
-          ))}
+                {server.work && <p>{server.work}</p>}
+              </article>
+            );
+          })}
         </div>
       </div>
       <div className="community-strip">
